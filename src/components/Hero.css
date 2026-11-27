@@ -1,0 +1,44 @@
+/* Hero.css */
+.hero-section {
+  padding: 72px 6%;
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.hero-left {
+  flex: 1 1 520px;
+  min-width: 300px;
+}
+
+.hero-right {
+  flex: 0 0 420px;
+  min-width: 260px;
+  height: 320px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  box-shadow: 0 16px 60px rgba(2,6,23,0.06), inset 0 1px 0 rgba(255,255,255,0.02);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .hero-section {
+    padding: 48px 5%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-right {
+    height: auto; /* let content dictate height */
+    min-width: auto;
+    flex: 1 1 auto;
+  }
+  .hero-left {
+    min-width: auto;
+  }
+}

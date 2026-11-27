@@ -1,0 +1,37 @@
+/* Navbar.css */
+/* Existing inline styles remain, but CSS handles responsive menu */
+.nav-list {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.hamburger {
+  display: none;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #0f172a;
+}
+@media (max-width: 480px) {
+  .nav-list {
+    display: none;
+    flex-direction: column;
+    background: rgba(255,255,255,0.9);
+    position: absolute;
+    top: 64px; /* height of navbar */
+    left: 0;
+    right: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(15,23,42,0.04);
+  }
+  .nav-list.show {
+    display: flex;
+  }
+  .hamburger {
+    display: block;
+  }
+}

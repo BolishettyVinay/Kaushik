@@ -1,5 +1,32 @@
 import React, { useEffect, useRef, useState } from "react";
+import './Hero.css';
 
+// const AnimatedHeading = ({ text, style = {} }) => {
+//   return (
+//     <h1
+//       aria-label={text}
+//       style={{
+//         margin: 0,
+//         lineHeight: 1.05,
+//         fontSize: 40,
+//         fontWeight: 800,
+//         color: "#071133",
+//         letterSpacing: "-0.5px",
+//         ...style,
+//       }}
+//     >
+//       {Array.from(text).map((ch, i) => (
+//         <span
+//           key={i}
+//           className="char"
+//           style={{ display: "inline-block", whiteSpace: ch === " " ? "pre" : "normal" }}
+//         >
+//           {ch}
+//         </span>
+//       ))}
+//     </h1>
+//   );
+// };
 const AnimatedHeading = ({ text, style = {} }) => {
   return (
     <h1
@@ -11,29 +38,44 @@ const AnimatedHeading = ({ text, style = {} }) => {
         fontWeight: 800,
         color: "#071133",
         letterSpacing: "-0.5px",
+        whiteSpace: "pre-line",
         ...style,
       }}
     >
       {Array.from(text).map((ch, i) => (
-        <span
-          key={i}
-          className="char"
-          style={{ display: "inline-block", whiteSpace: ch === " " ? "pre" : "normal" }}
-        >
-          {ch}
-        </span>
+        ch === "\n" ? (
+          <br key={i} />
+        ) : (
+          <span
+            key={i}
+            className="char"
+            style={{
+              display: "inline-block",
+              whiteSpace: ch === " " ? "pre" : "normal",
+            }}
+          >
+            {ch}
+          </span>
+        )
       ))}
     </h1>
   );
 };
-
 const Hero = () => {
+
+
   const headingRef = useRef(null);
   const subRef = useRef(null);
+
   const accentRef = useRef(null);
   const ctaRef = useRef(null);
   const [modalType, setModalType] = useState(null);
   const [currentSlide, setCurrentSlide] = useState(0);
+
+
+
+
+
 
   const slides = [
     {
@@ -107,14 +149,7 @@ const Hero = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const section = {
-    padding: "72px 6%",
-    display: "flex",
-    gap: 28,
-    alignItems: "center",
-    justifyContent: "space-between",
-    flexWrap: "wrap",
-  };
+
 
   const left = { flex: "1 1 520px", minWidth: 300 };
   const right = {
@@ -238,7 +273,7 @@ const Hero = () => {
 
 
   return (
-    <section style={section}>
+    <section className="hero-section">
       <div style={left} >
         <div style={{ display: "flex", alignItems: "center", gap: 12, }}>
 
@@ -246,11 +281,16 @@ const Hero = () => {
             Transform Your Enterprise. Accelerate Your Future.
           </div>
         </div>
-
+        {/* 
         <div ref={headingRef} style={{ marginTop: 6, paddingLeft: 12 }}>
           <AnimatedHeading text={"Drive Business Growth Through                     Next-Generation SAP AI Solutions "} />
-        </div>
+        </div> */}
 
+        <div ref={headingRef} style={{ marginTop: 6, paddingLeft: 12 }}>
+          <AnimatedHeading
+            text={"Drive Business Growth Through\nNext-Generation SAP AI Solutions"}
+          />
+        </div>
         <p ref={subRef} style={{ ...heroText, padding: "15px" }}>
           Empower your organization with SAP-powered digital transformation. Modernize operations, optimize efficiency, and unlock scalable, intelligent enterprise workflows.
         </p>

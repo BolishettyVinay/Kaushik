@@ -1,7 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
+import './Navbar.css';
 import { useNavigate } from "react-router-dom";
 
 const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const navStyle = {
     display: "flex",
     justifyContent: "space-between",
@@ -66,7 +69,8 @@ const Navbar = () => {
         </div>
       </div>
 
-      <ul style={navList}>
+      <button className="hamburger" onClick={() => setMenuOpen(!menuOpen)}>&#9776;</button>
+        <ul className={"nav-list " + (menuOpen ? "show" : "")}>
         <li style={link} onClick={() => navigate("/home")}>Home</li>
         <li style={link} onClick={() => navigate("/services")}>Services</li>
         <li style={link} onClick={() => navigate("/services/corporate-training")}>Corporate Training</li>

@@ -101,7 +101,7 @@ const CorporateTrainingService = () => {
                 role="button" tabIndex={0} aria-label="Material Management"
                 onKeyDown={e => { if (e.key === "Enter" || e.key === " ") handleCardClick("/services/material-management"); }}>
                 <h3 style={{ fontSize: 18, fontWeight: 700 }}>Material Management</h3>
-                <p style={{ color: "#475569", fontSize: 14 }}>Manage procurement, inventory, and logistics efficiently.</p>
+                <p style={{ color: "#475569", fontSize: 14 }}>Oversees procurement, sourcing, inventory, and logistics invoice verification..</p>
               </div>
               <div style={{ ...cardStyle, cursor: "pointer" }} onClick={() => handleCardClick("/services/production-management")}
                 role="button" tabIndex={0} aria-label="Production Management"
@@ -119,7 +119,7 @@ const CorporateTrainingService = () => {
                 role="button" tabIndex={0} aria-label="Extended Warehouse Management"
                 onKeyDown={e => { if (e.key === "Enter" || e.key === " ") handleCardClick("/services/extended-warehouse-management"); }}>
                 <h3 style={{ fontSize: 18, fontWeight: 700 }}>Extended Warehouse Management</h3>
-                <p style={{ color: "#475569", fontSize: 14 }}>Manage procurement, inventory, and logistics efficiently.</p>
+                <p style={{ color: "#475569", fontSize: 14 }}>Optimizes inventory levels and enhances warehouse visibility, traceability, and space utilization..</p>
               </div>
             </div>
             <button style={{ marginTop: 32, padding: "10px 24px", borderRadius: 8, background: "#7c3aed", color: "white", fontWeight: 700, border: "none", cursor: "pointer" }} onClick={() => setShowModal(false)}>Close</button>
