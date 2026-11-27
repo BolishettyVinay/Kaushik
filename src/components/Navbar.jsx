@@ -71,12 +71,12 @@ const Navbar = () => {
 
       <button className="hamburger" onClick={() => setMenuOpen(!menuOpen)}>&#9776;</button>
         <ul className={"nav-list " + (menuOpen ? "show" : "")}>
-        <li style={link} onClick={() => navigate("/home")}>Home</li>
-        <li style={link} onClick={() => navigate("/services")}>Services</li>
-        <li style={link} onClick={() => navigate("/services/corporate-training")}>Corporate Training</li>
+        <li style={link} onClick={() => { navigate("/home"); setMenuOpen(false); }}>Home</li>
+        <li style={link} onClick={() => { navigate("/services"); setMenuOpen(false); }}>Services</li>
+        <li style={link} onClick={() => { navigate("/services/corporate-training"); setMenuOpen(false); }}>Corporate Training</li>
      {/*      <li style={link} onClick={() => navigate("/testimonials")}>Testimonials</li>*/}
-        <li style={link} onClick={() => navigate("/about")}>About</li>
-        <li style={link} onClick={() => navigate("/contact-us")}>Contact</li>
+        <li style={link} onClick={() => { navigate("/about"); setMenuOpen(false); }}>About</li>
+        <li style={link} onClick={() => { navigate("/contact-us"); setMenuOpen(false); }}>Contact</li>
 {/*        <li>
           <button style={cta} onClick={() => navigate("/login")}>Get Started</button>
         </li> */}
