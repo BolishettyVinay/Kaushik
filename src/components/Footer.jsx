@@ -31,7 +31,7 @@ const Footer = () => {
         <div>
           <div style={{ fontWeight: 800 }}>Flident</div>
           <div style={{ fontSize: 12, color: "#64748b" }}>
-            © {new Date().getFullYear()} Flident Technologies
+            © 2025 Flident Technologies
           </div>
         </div>
       </div>

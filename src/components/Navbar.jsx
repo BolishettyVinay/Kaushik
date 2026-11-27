@@ -68,13 +68,14 @@ const Navbar = () => {
 
       <ul style={navList}>
         <li style={link} onClick={() => navigate("/home")}>Home</li>
-        <li style={link} onClick={() => navigate("/services/corporate-training")}>Corporate Training</li>
         <li style={link} onClick={() => navigate("/services")}>Services</li>
+        <li style={link} onClick={() => navigate("/services/corporate-training")}>Corporate Training</li>
+     {/*      <li style={link} onClick={() => navigate("/testimonials")}>Testimonials</li>*/}
         <li style={link} onClick={() => navigate("/about")}>About</li>
         <li style={link} onClick={() => navigate("/contact-us")}>Contact</li>
-        <li>
+{/*        <li>
           <button style={cta} onClick={() => navigate("/login")}>Get Started</button>
-        </li>
+        </li> */}
       </ul>
     </nav>
   );

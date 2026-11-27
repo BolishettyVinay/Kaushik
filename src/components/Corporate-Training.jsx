@@ -44,14 +44,10 @@ const CorporateTraining = () => {
 
         <div style={{ display: "flex", gap: 16, justifyContent: "center", marginTop: 22, flexWrap: "wrap" }}>
           <div className="stats-card" style={{ padding: 14, borderRadius: 10, background: "white", boxShadow: "0 10px 30px rgba(2,6,23,0.06)" }}>
-            <div style={{ fontWeight: 800, fontSize: 20 }}>120+</div>
+            <div style={{ fontWeight: 800, fontSize: 20 }}>10+</div>
             <div style={{ color: "#64748b", fontSize: 13 }}>Projects delivered</div>
           </div>
 
-          <div className="stats-card" style={{ padding: 14, borderRadius: 10, background: "white", boxShadow: "0 10px 30px rgba(2,6,23,0.06)" }}>
-            <div style={{ fontWeight: 800, fontSize: 20 }}>50+</div>
-            <div style={{ color: "#64748b", fontSize: 13 }}>AI integrations</div>
-          </div>
 
           <div className="stats-card" style={{ padding: 14, borderRadius: 10, background: "white", boxShadow: "0 10px 30px rgba(2,6,23,0.06)" }}>
             <div style={{ fontWeight: 800, fontSize: 20 }}>24/7</div>

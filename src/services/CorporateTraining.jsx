@@ -110,10 +110,16 @@ const CorporateTrainingService = () => {
                 <p style={{ color: "#475569", fontSize: 14 }}>Optimize manufacturing processes and production planning.</p>
               </div>
               <div style={{ ...cardStyle, cursor: "pointer" }} onClick={() => handleCardClick("/services/plant-management")}
-                role="button" tabIndex={0} aria-label="Plant Management"
+                role="button" tabIndex={0} aria-label="Plant maintenance"
                 onKeyDown={e => { if (e.key === "Enter" || e.key === " ") handleCardClick("/services/plant-management"); }}>
-                <h3 style={{ fontSize: 18, fontWeight: 700 }}>Plant Management</h3>
+                <h3 style={{ fontSize: 18, fontWeight: 700 }}>Plant maintenance</h3>
                 <p style={{ color: "#475569", fontSize: 14 }}>Oversee plant operations and maintenance activities.</p>
+              </div>
+              <div style={{ ...cardStyle, cursor: "pointer" }} onClick={() => handleCardClick("/services/extended-warehouse-management")}
+                role="button" tabIndex={0} aria-label="Extended Warehouse Management"
+                onKeyDown={e => { if (e.key === "Enter" || e.key === " ") handleCardClick("/services/extended-warehouse-management"); }}>
+                <h3 style={{ fontSize: 18, fontWeight: 700 }}>Extended Warehouse Management</h3>
+                <p style={{ color: "#475569", fontSize: 14 }}>Manage procurement, inventory, and logistics efficiently.</p>
               </div>
             </div>
             <button style={{ marginTop: 32, padding: "10px 24px", borderRadius: 8, background: "#7c3aed", color: "white", fontWeight: 700, border: "none", cursor: "pointer" }} onClick={() => setShowModal(false)}>Close</button>

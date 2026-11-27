@@ -7,7 +7,7 @@ const AnimatedHeading = ({ text, style = {} }) => {
       style={{
         margin: 0,
         lineHeight: 1.05,
-        fontSize: 44,
+        fontSize: 40,
         fontWeight: 800,
         color: "#071133",
         letterSpacing: "-0.5px",
@@ -32,7 +32,35 @@ const Hero = () => {
   const subRef = useRef(null);
   const accentRef = useRef(null);
   const ctaRef = useRef(null);
-  const [showModal, setShowModal] = useState(false);
+  const [modalType, setModalType] = useState(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const slides = [
+    {
+      title: "SAP Enterprise Suite",
+      version: "v1.0",
+      items: [
+        "SAP S/4HANA Migration",
+        "Process Automation",
+        "Enterprise Integration",
+      ],
+    },
+    // {
+    //   title: "Cloud Solutions",
+    //   version: "v2.0",
+    //   items: ["SAP Analytics Cloud", "Real-time Reporting", "Data Integration"],  //  comment out 
+    // },
+    {
+      title: "Digital Transformation",
+      version: "v1.5",
+      items: ["AI-Driven Insights", "Process Optimization", "Change Management"],
+    },
+    {
+      title: "Supply Chain",
+      version: "v3.0",
+      items: ["Inventory Management", "Vendor Integration", "Demand Planning"],
+    },
+  ];
 
   useEffect(() => {
     const headingEl = headingRef.current;
@@ -69,6 +97,14 @@ const Hero = () => {
         { duration: 600, easing: "cubic-bezier(.2,.9,.2,1)", delay: 700 }
       );
     }
+  }, []);
+
+  // Auto-slide effect
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 5000);
+    return () => clearInterval(interval);
   }, []);
 
   const section = {
@@ -173,36 +209,53 @@ const Hero = () => {
     textAlign: "center",
   };
 
+  //   const largeModalContent = {
+  //   background: "white",
+  //   padding: 48,
+  //   borderRadius: 12,
+  //   width: "80%",
+  //   height: "70vh",
+  //   overflow: "auto",
+  //   boxSizing: "border-box",
+  //   textAlign: "center",
+  // };
+
+
+  const largeModalContent = {
+    background: "white",
+    padding: 48,
+    borderRadius: 12,
+    width: "80%",
+    height: "70vh",
+    boxSizing: "border-box",
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "space-between",
+    alignItems: "center",
+    textAlign: "center",
+    overflow: "hidden",
+  };
+
+
   return (
     <section style={section}>
-      <div style={left}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <div
-            ref={accentRef}
-            style={{
-              width: 10,
-              height: 10,
-              borderRadius: 6,
-              background: "#7c3aed",
-              boxShadow: "0 6px 18px rgba(124,58,237,0.18)",
-            }}
-          />
-          <div style={{ fontSize: 13, fontWeight: 700, color: "#7c3aed" }}>
-            Enterprise • SAP Solutions
+      <div style={left} >
+        <div style={{ display: "flex", alignItems: "center", gap: 12, }}>
+
+          <div style={{ fontSize: 13, marginLeft: 12, fontWeight: 700, color: "#7c3aed" }}>
+            Transform Your Enterprise. Accelerate Your Future.
           </div>
         </div>
 
-        <div ref={headingRef} style={{ marginTop: 18 }}>
-          <AnimatedHeading text="Digitalize Your Business with Enterprise — SAP" />
+        <div ref={headingRef} style={{ marginTop: 6, paddingLeft: 12 }}>
+          <AnimatedHeading text={"Drive Business Growth Through Next-Generation      SAP AI Solutions"} />
         </div>
 
-        <p ref={subRef} style={heroText}>
-          Empower your organization with SAP-powered digital transformation.
-          Modernize operations, optimize efficiency, and unlock scalable,
-          intelligent enterprise workflows backed by AI-driven engineering.
+        <p ref={subRef} style={{ ...heroText, padding: "15px" }}>
+          Empower your organization with SAP-powered digital transformation. Modernize operations, optimize efficiency, and unlock scalable, intelligent enterprise workflows.
         </p>
 
-        <button ref={ctaRef} style={cta} onClick={() => setShowModal(true)}>
+        <button ref={ctaRef} style={cta} onClick={() => setModalType("sap")}>
           Explore SAP Solutions
         </button>
       </div>
@@ -210,7 +263,13 @@ const Hero = () => {
       <div style={right}>
         <div style={accent} />
         <div style={cardInner}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            opacity: 1,
+            transition: "opacity 0.6s ease-in-out",
+          }}>
             <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
               <div
                 style={{
@@ -226,80 +285,479 @@ const Hero = () => {
               >
                 F
               </div>
-              <div style={{ fontWeight: 800 }}>SAP Enterprise Suite</div>
+              <div style={{ fontWeight: 800, transition: "all 0.6s ease-in-out" }}>{slides[currentSlide].title}</div>
             </div>
-            <div style={{ fontSize: 12, color: "rgba(255,255,255,0.6)" }}>v1.0</div>
+            <div style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", transition: "all 0.6s ease-in-out" }}>{slides[currentSlide].version}</div>
           </div>
 
           <div
-            style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 10 }}
+            style={{
+              flex: 1,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              gap: 10,
+              position: "relative",
+              overflow: "hidden",
+            }}
           >
-            <div style={smallItem}>
-              <div>SAP S/4HANA Migration</div>
-              <div style={{ fontWeight: 700 }}>•</div>
-            </div>
-            <div style={smallItem}>
-              <div>Process Automation</div>
-              <div style={{ fontWeight: 700 }}>•</div>
-            </div>
-            <div style={smallItem}>
-              <div>Enterprise Integration</div>
-              <div style={{ fontWeight: 700 }}>•</div>
-            </div>
+            {slides[currentSlide].items.map((item, idx) => (
+              <div
+                key={idx}
+                style={{
+                  ...smallItem,
+                  animation: `smoothSlideIn 0.6s ease-out ${idx * 0.08}s both`,
+                  transition: "all 0.6s ease-in-out",
+                }}
+              >
+                <div>{item}</div>
+                <div style={{ fontWeight: 700 }}>•</div>
+              </div>
+            ))}
           </div>
 
-          <div style={{ display: "flex", gap: 10 }}>
-            <button
-              style={{
-                padding: "8px 12px",
-                borderRadius: 8,
-                border: "1px solid rgba(255,255,255,0.06)",
-                background: "transparent",
-                color: "white",
-                cursor: "pointer",
-              }}
-            >
-              Live Demo
-            </button>
-            <button
-              style={{
-                padding: "8px 12px",
-                borderRadius: 8,
-                border: "none",
-                background: "#7c3aed",
-                color: "white",
-                cursor: "pointer",
-              }}
-            >
-              Request Info
-            </button>
+          <div style={{
+            display: "flex",
+            gap: 10,
+            justifyContent: "space-between",
+            alignItems: "center",
+            transition: "all 0.6s ease-in-out",
+          }}>
+            <div style={{ display: "flex", gap: 10 }}>
+              <button
+                style={{
+                  padding: "8px 12px",
+                  borderRadius: 8,
+                  border: "1px solid rgba(255,255,255,0.06)",
+                  background: "transparent",
+                  color: "white",
+                  cursor: "pointer",
+                  transition: "all 0.3s ease",
+                }}
+                onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)}
+              >
+                ← Prev
+              </button>
+              <button
+                style={{
+                  padding: "8px 12px",
+                  borderRadius: 8,
+                  border: "none",
+                  background: "#7c3aed",
+                  color: "white",
+                  cursor: "pointer",
+                  transition: "all 0.3s ease",
+                }}
+                onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
+              >
+                Next →
+              </button>
+            </div>
+            <div style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", transition: "all 0.6s ease-in-out" }}>
+              {currentSlide + 1} / {slides.length}
+            </div>
           </div>
         </div>
+        <style>{`
+            @keyframes smoothSlideIn {
+              from {
+                opacity: 0;
+                transform: translateX(15px);
+              }
+              to {
+                opacity: 1;
+                transform: translateX(0);
+              }
+            }
+          `}</style>
       </div>
 
-      {/* Modal */}
-      {showModal && (
-        <div style={modalStyle} onClick={() => setShowModal(false)}>
-          <div style={modalContent} onClick={(e) => e.stopPropagation()}>
-            <h2 style={{ margin: 0 }}>About SAP</h2>
-            <p style={{ marginTop: 12 }}>
-              SAP provides enterprise software to manage business operations and customer relations.
-              It helps organizations integrate processes, optimize efficiency, and enable intelligent decision-making.
-            </p>
+      {modalType && (
+        <div style={modalStyle} onClick={() => setModalType(null)}>
+          <div
+            style={
+              modalType === "sap"
+                ? {
+                  ...modalContent,
+                  position: "relative",
+                }
+                : {
+                  ...largeModalContent,
+                  position: "relative",
+                }
+            }
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Top Right Cross Button */}
             <button
+              onClick={() => setModalType(null)}
               style={{
-                marginTop: 16,
-                padding: "10px 18px",
-                borderRadius: 8,
+                position: "absolute",
+                top: 16,
+                right: 16,
+                width: 36,
+                height: 36,
+                borderRadius: "50%",
                 border: "none",
-                background: "#7c3aed",
-                color: "white",
+                background: "rgba(15,23,42,0.08)",
+                color: "#0f172a",
+                fontSize: 22,
+                fontWeight: 700,
                 cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                transition: "0.2s ease",
               }}
-              onClick={() => setShowModal(false)}
             >
-              Close
+              ×
             </button>
+
+            {modalType === "sap" && (
+              <>
+                <h2 style={{ margin: 0 }}>About SAP</h2>
+
+                <p style={{ marginTop: 12 }}>
+                  SAP provides enterprise software to manage business operations and
+                  customer relations. It helps organizations integrate processes,
+                  optimize efficiency, and enable intelligent decision-making.
+                </p>
+
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 12,
+                    justifyContent: "center",
+                    marginTop: 16,
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <button
+                    style={{
+                      padding: "10px 18px",
+                      borderRadius: 8,
+                      border: "none",
+                      background: "#06b6d4",
+                      color: "white",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => setModalType("pharma")}
+                  >
+                    Pharmaceutical
+                  </button>
+
+                  <button
+                    style={{
+                      padding: "10px 18px",
+                      borderRadius: 8,
+                      border: "none",
+                      background: "#06b6d4",
+                      color: "white",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => setModalType("industry")}
+                  >
+                    Manufacturing Industry
+                  </button>
+
+                  <button
+                    style={{
+                      padding: "10px 18px",
+                      borderRadius: 8,
+                      border: "none",
+                      background: "#06b6d4",
+                      color: "white",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => setModalType("medical")}
+                  >
+                    Logistics & Supply Chain
+                  </button>
+                </div>
+              </>
+            )}
+
+            {modalType === "industry" && (
+              <>
+                <div
+                  style={{
+                    flex: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <h2 style={{ margin: 0 }}>Manufacturing Industry</h2>
+
+                  <p
+                    style={{
+                      marginTop: 20,
+                      maxWidth: 900,
+                      lineHeight: 1.9,
+                      fontSize: 16,
+                      color: "#334155",
+                      textAlign: "left",
+                    }}
+                  >
+                    Manufacturers operate in highly complex and tightly regulated
+                    environments where production efficiency, process precision,
+                    compliance, and operational reliability are critical to success.
+                  </p>
+
+                  <p
+                    style={{
+                      marginTop: 18,
+                      maxWidth: 900,
+                      lineHeight: 1.9,
+                      fontSize: 16,
+                      color: "#334155",
+                      textAlign: "left",
+                    }}
+                  >
+                    Manufacturers can optimize capacity utilization, sequence
+                    production orders effectively, reduce bottlenecks, and respond
+                    quickly to changing demand with greater agility and accuracy.
+                  </p>
+
+                  <p
+                    style={{
+                      marginTop: 18,
+                      maxWidth: 900,
+                      lineHeight: 1.9,
+                      fontSize: 16,
+                      color: "#334155",
+                      textAlign: "left",
+                    }}
+                  >
+                    SAP S/4HANA provides an intelligent digital core that streamlines
+                    and integrates end-to-end production processes from production
+                    planning, shop floor operations, quality management, and plant
+                    maintenance to supply chain, procurement, finance, data-driven and
+                    fully aligned with enterprise-wide objectives within a single,
+                    unified platform.
+                  </p>
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 12,
+                    justifyContent: "center",
+                    marginTop: 20,
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <button
+                    style={{
+                      padding: "10px 18px",
+                      borderRadius: 8,
+                      border: "none",
+                      background: "#7c3aed",
+                      color: "white",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => setModalType(null)}
+                  >
+                    Close
+                  </button>
+
+                  <button
+                    style={{
+                      padding: "10px 18px",
+                      borderRadius: 8,
+                      border: "none",
+                      background: "#06b6d4",
+                      color: "white",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => setModalType("sap")}
+                  >
+                    Back
+                  </button>
+                </div>
+              </>
+            )}
+
+            {modalType === "pharma" && (
+              <>
+                <div
+                  style={{
+                    flex: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <h2 style={{ margin: 0 }}>Pharmaceuticals</h2>
+
+                  <p
+                    style={{
+                      marginTop: 20,
+                      maxWidth: 900,
+                      lineHeight: 1.9,
+                      fontSize: 16,
+                      color: "#334155",
+                      textAlign: "left",
+                    }}
+                  >
+                    In the pharmaceutical and life sciences industry, maintaining the
+                    highest standards of quality, regulatory compliance, and
+                    production accuracy is essential. SAP S/4HANA provides an
+                    intelligent digital platform that enables pharmaceutical
+                    manufacturers, biotech organizations, and medical device companies
+                    to streamline operations, accelerate innovation, and ensure
+                    complete traceability across the manufacturing lifecycle.
+                  </p>
+
+                  <p
+                    style={{
+                      marginTop: 18,
+                      maxWidth: 900,
+                      lineHeight: 1.9,
+                      fontSize: 16,
+                      color: "#334155",
+                      textAlign: "left",
+                    }}
+                  >
+                    Efficiently manage formulations, batch production, batch
+                    traceability, and controlled manufacturing processes with
+                    end-to-end visibility and regulatory compliance. SAP Quality
+                    Management (QM) to automate quality inspections, deviation
+                    handling. Also ensures equipment accuracy and regulatory
+                    compliance through planned calibration processes.
+                  </p>
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 12,
+                    justifyContent: "center",
+                    marginTop: 20,
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <button
+                    style={{
+                      padding: "10px 18px",
+                      borderRadius: 8,
+                      border: "none",
+                      background: "#7c3aed",
+                      color: "white",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => setModalType(null)}
+                  >
+                    Close
+                  </button>
+
+                  <button
+                    style={{
+                      padding: "10px 18px",
+                      borderRadius: 8,
+                      border: "none",
+                      background: "#06b6d4",
+                      color: "white",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => setModalType("sap")}
+                  >
+                    Back
+                  </button>
+                </div>
+              </>
+            )}
+
+            {modalType === "medical" && (
+              <>
+                <div
+                  style={{
+                    flex: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <h2 style={{ margin: 0 }}>Logistics and Supply Chain</h2>
+
+                  <p
+                    style={{
+                      marginTop: 20,
+                      maxWidth: 900,
+                      lineHeight: 1.9,
+                      fontSize: 16,
+                      color: "#334155",
+                      textAlign: "left",
+                    }}
+                  >
+                    Wholesale and distribution businesses operate in a highly
+                    competitive environment marked by thin margins, complex supply
+                    networks, and rising customer expectations. With SAP S/4 HANA
+                    logistics business gains a unified, intelligent platform to manage
+                    inventory, orders, suppliers, and customers seamlessly across the
+                    enterprise.
+                  </p>
+
+                  <p
+                    style={{
+                      marginTop: 18,
+                      maxWidth: 900,
+                      lineHeight: 1.9,
+                      fontSize: 16,
+                      color: "#334155",
+                      textAlign: "left",
+                    }}
+                  >
+                    With the SAP Extended Warehouse Management solution, warehouses
+                    can run more efficiently, organize warehouses for faster picking
+                    and packing, reduce excess stock and avoid shortages. Which
+                    benefits business in building stronger supplier relationships, less
+                    stock waste and faster deliveries.
+                  </p>
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 12,
+                    justifyContent: "center",
+                    marginTop: 20,
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <button
+                    style={{
+                      padding: "10px 18px",
+                      borderRadius: 8,
+                      border: "none",
+                      background: "#7c3aed",
+                      color: "white",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => setModalType(null)}
+                  >
+                    Close
+                  </button>
+
+                  <button
+                    style={{
+                      padding: "10px 18px",
+                      borderRadius: 8,
+                      border: "none",
+                      background: "#06b6d4",
+                      color: "white",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => setModalType("sap")}
+                  >
+                    Back
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}

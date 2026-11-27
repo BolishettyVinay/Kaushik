@@ -1,8 +1,8 @@
 import React from "react";
 
-const CloudDevOps = () => (
+const RollOuts = () => (
   <div style={{ padding: 32 }}>
-    <h1>Cloud & DevOps</h1>
+    <h1>RollOuts</h1>
     <p>
       Secure, cost-optimized cloud architecture and CI/CD engineering are at the heart of our DevOps services. We help you deploy, monitor, and scale applications with confidence.
     </p>
@@ -14,4 +14,4 @@ const CloudDevOps = () => (
   </div>
 );
 
-export default CloudDevOps;
+export default RollOuts;

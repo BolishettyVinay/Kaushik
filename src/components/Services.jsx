@@ -28,24 +28,24 @@ const Services = () => {
 
   const items = [
     {
-      title: "Product Engineering",
+      title: "Implementation",
       desc: "Full-stack product development with cloud scale and robust QA.",
-      route: "/services/product-engineering",
+      route: "/services/implementation",
     },
     {
-      title: "AI & Automation",
+      title: "Support",
       desc: "Custom ML pipelines, embeddings, and automation for business workflows.",
-      route: "/services/ai-automation",
+      route: "/services/support",
     },
     {
-      title: "Cloud & DevOps",
+      title: "Roll Outs",
       desc: "Secure, cost-optimized cloud architecture and CI/CD engineering.",
-      route: "/services/cloud-devops",
+      route: "/services/roll-outs",
     },
     {
-      title: "Corporate Training",
+      title: "Migration",
       desc: "Tailored training programs to upskill your workforce and drive innovation.",
-      route: "/services/corporate-training",
+      route: "/services/migration",
     },
   ];
 
@@ -88,9 +88,7 @@ const Services = () => {
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-                <div style={badge}>{idx === 0 ? "Pro" : idx === 1 ? "AI" : idx === 2 ? "Cloud" : "Training"}</div>
                 <div style={{ color: "#94a3b8", fontSize: 12 }}>
-                  {idx === 0 ? "Trusted" : idx === 1 ? "Advanced" : idx === 2 ? "Secure" : "Expert"}
                 </div>
               </div>
 

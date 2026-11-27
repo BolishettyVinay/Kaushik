@@ -1,8 +1,8 @@
 import React from "react";
 
-const ProductEngineering = () => (
+const Implementation = () => (
   <div style={{ padding: 32 }}>
-    <h1>Product Engineering</h1>
+    <h1>Implementation</h1>
     <p>
       We specialize in full-stack product development, delivering scalable cloud solutions and robust QA processes. Our team brings your ideas to life with modern engineering practices and a design-first approach.
     </p>
@@ -14,4 +14,4 @@ const ProductEngineering = () => (
   </div>
 );
 
-export default ProductEngineering;
+export default Implementation;
