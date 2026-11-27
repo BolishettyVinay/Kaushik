@@ -248,7 +248,7 @@ const Hero = () => {
         </div>
 
         <div ref={headingRef} style={{ marginTop: 6, paddingLeft: 12 }}>
-          <AnimatedHeading text={"Drive Business Growth Through Next-Generation      SAP AI Solutions "} />
+          <AnimatedHeading text={"Drive Business Growth Through                     Next-Generation SAP AI Solutions "} />
         </div>
 
         <p ref={subRef} style={{ ...heroText, padding: "15px" }}>
